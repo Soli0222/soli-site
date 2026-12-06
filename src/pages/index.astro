@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 
+const pkeSnippet = `all:\n  children:\n    natsume_etcd:\n      hosts:\n        natsume-03:\n    meruto_etcd:\n      hosts:\n        meruto-02:\n    k3s_cluster:\n      children:\n        k3s_server:\n          hosts:\n            natsume-03:\n            meruto-02:`;
+
 const visualProjects = [
   {
     name: 'sui', type: 'Asset forecast', url: 'https://github.com/Soli0222/sui', image: '/images/sui-dashboard.webp',
@@ -38,7 +40,6 @@ const otherProjects = [
   ['note-tweet-connector', 'Misskey の投稿を X へ連携する connector。', 'Go'],
   ['mf-account-reloader', 'MoneyForward Me の口座更新を自動実行するワーカー。', 'Go'],
   ['spotify-playlist-cli', 'Spotify playlist へ曲を追加する薄い CLI。', 'Go / Spotify API'],
-  ['summaly', 'Web ページのサマリーを取得する TypeScript ライブラリ。', 'TypeScript'],
 ];
 
 const links = [
@@ -102,9 +103,20 @@ const links = [
           <h2>制作物</h2>
           <p>現在も継続的に保守している公開リポジトリ。</p>
         </div>
+
+        <article class="pke-feature reveal">
+          <div class="pke-copy">
+            <p class="type">Featured infrastructure</p>
+            <h3>PKE</h3>
+            <p>オンプレミスと外部 VPS の K3s クラスタを、Ansible・Helmfile・Flux CD で管理する基盤。外部公開アプリ、DB、監視、通知、認証を2つのクラスタに分けて運用しています。</p>
+            <ul><li>natsume: 外部公開アプリと DB</li><li>meruto: 監視・通知・認証基盤</li><li>Flux CD による宣言的なクラスタ同期</li></ul>
+            <a class="text-link" href="https://github.com/Soli0222/pke">GitHub で見る</a>
+          </div>
+          <pre class="pke-terminal" aria-label="PKE inventory excerpt"><code>{pkeSnippet}</code></pre>
+        </article>
         <div class="visual-grid">
           {visualProjects.map((p) => (
-            <article class="visual-card">
+            <article class="visual-card reveal">
               <a class="shot" href={p.url}><img src={p.image} alt={`${p.name} の画面`} loading="lazy" /></a>
               <div class="card-body">
                 <p class="type">{p.type}</p><h3>{p.name}</h3><p>{p.summary}</p>
@@ -116,7 +128,7 @@ const links = [
         </div>
         <div class="infra-grid">
           {infraProjects.map((p) => (
-            <article class="infra-card">
+            <article class="infra-card reveal">
               <p class="type">{p.type}</p><h3>{p.name}</h3><p>{p.summary}</p>
               <ul>{p.details.map((d) => <li>{d}</li>)}</ul>
               <a class="text-link" href={p.url}>GitHub で見る</a>
@@ -125,7 +137,7 @@ const links = [
         </div>
         <div class="other-grid">
           {otherProjects.map(([name, summary, stack]) => (
-            <article>
+            <article class="reveal">
               <h3>{name}</h3><p>{summary}</p><span>{stack}</span>
               <a class="text-link" href={`https://github.com/Soli0222/${name}`}>GitHub で見る</a>
             </article>
@@ -138,9 +150,9 @@ const links = [
         <div class="profile-grid">
           <p class="profile-lede">Soli です。Misskey サーバー Polestar の鯖缶をしています。自分で使うサービスや管理ツールを、設計・実装・運用まで一貫して作っています。</p>
           <div class="principles">
-            <article><h3>Infrastructure as Code</h3><p>ノード構成、クラスタ同期、権限、リリース手順をコードに置き、再現できる状態にします。</p></article>
-            <article><h3>Operations first</h3><p>監視、認証、バックアップ、監査ログを後付けにせず、運用できる形で設計します。</p></article>
-            <article><h3>Machine-readable data</h3><p>資産や物品の台帳を API / MCP 経路付きで作り、人と AI の両方から扱えるようにします。</p></article>
+            <article class="reveal"><h3>Infrastructure as Code</h3><p>ノード構成、クラスタ同期、権限、リリース手順をコードに置き、再現できる状態にします。</p></article>
+            <article class="reveal"><h3>Operations first</h3><p>監視、認証、バックアップ、監査ログを後付けにせず、運用できる形で設計します。</p></article>
+            <article class="reveal"><h3>Machine-readable data</h3><p>資産や物品の台帳を API / MCP 経路付きで作り、人と AI の両方から扱えるようにします。</p></article>
           </div>
         </div>
       </section>
@@ -151,5 +163,11 @@ const links = [
       </section>
     </main>
     <footer>© 2023–2026 Soli</footer>
-  </body>
+    <script>
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add('is-visible');
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal,.hero-copy,.status-panel').forEach((el) => observer.observe(el));
+  </script>
+</body>
 </html>

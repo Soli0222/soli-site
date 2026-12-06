@@ -1,0 +1,244 @@
+---
+import '../styles/global.css';
+
+const pkeSnippet = `all:
+  children:
+    natsume_etcd:
+      hosts:
+        natsume-03:
+    meruto_etcd:
+      hosts:
+        meruto-02:
+    k3s_cluster:
+      children:
+        k3s_server:
+          hosts:
+            natsume-03:
+            meruto-02:`;
+
+const workflowSnippet = `on:
+  workflow_call:
+    inputs:
+      ref:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      platforms:
+        default: linux/amd64,linux/arm64`;
+
+const featuredProjects = [
+  {
+    name: 'PKE',
+    type: 'Infrastructure',
+    url: 'https://github.com/Soli0222/pke',
+    summary: 'オンプレミスと外部 VPS の K3s クラスタを、Ansible・Helmfile・Flux CD で管理する基盤。',
+    detail: 'natsume は外部公開アプリと DB、meruto は監視・通知・認証基盤を担当します。',
+    artifact: 'pke',
+  },
+  {
+    name: 'sui',
+    type: 'Web application',
+    url: 'https://github.com/Soli0222/sui',
+    summary: '口座残高、固定収支、クレジットカード、ローンから将来の可処分残高を予測する Web アプリ。',
+    detail: 'React の SPA、Hono の API、Prisma、PostgreSQL、MCP で構成しています。',
+    artifact: 'sui',
+  },
+];
+
+const projects = [
+  {
+    name: 'hokan',
+    type: 'Web application',
+    url: 'https://github.com/Soli0222/hokan',
+    summary: '物品の取得価格、見込み売却額、処分記録を管理し、棚卸しまで行える資産台帳。',
+    stack: 'React / Hono / PostgreSQL',
+  },
+  {
+    name: 'shared-workflows',
+    type: 'Automation',
+    url: 'https://github.com/Soli0222/shared-workflows',
+    summary: '9 リポジトリにまたがる image build、chart publish、release-please の流れを reusable workflow に集約。',
+    stack: 'GitHub Actions / OCI',
+    artifact: 'workflow',
+  },
+  {
+    name: 'spotify-nowplaying',
+    type: 'Web application',
+    url: 'https://github.com/Soli0222/spotify-nowplaying',
+    summary: 'Spotify で再生中の楽曲を簡単に共有するための Web アプリ。',
+    stack: 'Go / Spotify API',
+  },
+];
+
+const links = [
+  { name: 'GitHub', url: 'https://github.com/Soli0222', value: '@Soli0222' },
+  { name: 'Misskey', url: 'https://mi.soli0222.com/@Soli_0222', value: '@Soli_0222' },
+  { name: 'X', url: 'https://x.com/Soli_0222', value: '@Soli_0222' },
+  { name: 'Email', url: 'mailto:contact@soli0222.com', value: 'contact@soli0222.com' },
+];
+---
+
+<html lang="ja" data-type="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Soli のポートフォリオ。Kubernetes 基盤、個人向け Web アプリ、リリース自動化の制作物と運用環境。" />
+    <meta name="page-type" content="portfolio" />
+    <meta name="site-kind" content="software" />
+    <meta property="og:title" content="Soli — インフラと個人開発" />
+    <meta property="og:description" content="Misskey サーバー Polestar の運用と、Kubernetes 基盤・個人向け Web アプリ・リリース自動化。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://soli0222.com" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>Soli — インフラと個人開発</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+
+    <header class="site-header" aria-label="サイトナビゲーション">
+      <a class="wordmark" href="#top">Soli</a>
+      <nav class="nav-links" aria-label="主要セクション">
+        <a href="#work">制作物</a>
+        <a href="#profile">プロフィール</a>
+        <a href="#links">連絡</a>
+      </nav>
+      <a class="button button--small" href="https://github.com/Soli0222">GitHubを開く</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-enter>
+        <div class="hero-copy">
+          <p class="meta-line">Portfolio / Infrastructure and personal software</p>
+          <h1 id="hero-title">Soli の<span class="keep">インフラと</span><span class="keep">個人開発</span></h1>
+          <p class="lede">
+            Misskey サーバー Polestar の鯖缶をしています。
+            Kubernetes 基盤、個人向け Web アプリ、リリース自動化を設計・実装・運用しています。
+          </p>
+          <div class="hero-actions" aria-label="主要リンク">
+            <a class="button" href="#work">制作物を見る</a>
+            <a class="button button--line" href="mailto:contact@soli0222.com">メールを送る</a>
+          </div>
+        </div>
+
+        <aside class="operations-card" aria-label="現在の運用">
+          <h2>現在の運用</h2>
+          <dl>
+            <div>
+              <dt>Clusters</dt>
+              <dd><span class="num">2</span> K3s clusters</dd>
+            </div>
+            <div>
+              <dt>Release targets</dt>
+              <dd><span class="num">9</span> repositories</dd>
+            </div>
+            <div>
+              <dt>Server</dt>
+              <dd>Misskey server Polestar</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="meta-line">Selected work</p>
+          <h2 id="work-title">制作物</h2>
+          <p>実際に運用・保守している基盤、アプリケーション、リリース自動化。</p>
+        </div>
+
+        <div class="featured-grid">
+          {featuredProjects.map((project) => (
+            <article class="featured-project">
+              <a class="artifact" href={project.url} aria-label={`${project.name} を GitHub で見る`}>
+                {project.artifact === 'sui' ? (
+                  <img src="/images/sui-dashboard.webp" alt="sui のダッシュボード画面" width="1200" height="1039" loading="eager" />
+                ) : (
+                  <pre><code>{pkeSnippet}</code></pre>
+                )}
+              </a>
+              <div class="project-copy">
+                <p class="project-type">{project.type}</p>
+                <h3>{project.name}</h3>
+                <p>{project.summary}</p>
+                <p class="project-detail">{project.detail}</p>
+                <a class="text-link" href={project.url}>GitHub で見る</a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="project-list" aria-label="その他の公開プロジェクト">
+          {projects.map((project, index) => (
+            <article class="project-row">
+              <span class="project-index num">{String(index + 3).padStart(2, '0')}</span>
+              <div>
+                <p class="project-type">{project.type}</p>
+                <h3>{project.name}</h3>
+                <p>{project.summary}</p>
+                <p class="project-stack">{project.stack}</p>
+                {project.artifact === 'workflow' && <pre class="inline-snippet"><code>{workflowSnippet}</code></pre>}
+              </div>
+              <a class="text-link" href={project.url} aria-label={`${project.name} を GitHub で見る`}>GitHub で見る</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section profile-section" id="profile" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <p class="meta-line">Profile</p>
+          <h2 id="profile-title">プロフィール</h2>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-copy">
+            <p>
+              Soli です。Misskey サーバー Polestar の鯖缶をしています。
+              インフラ周りの技術が好きで、自分で使うものを自分で運用しています。
+            </p>
+            <p>最近はしぐれういさんにハマっています。</p>
+          </div>
+          <div class="method-list" aria-label="作り方">
+            <article>
+              <h3>構成をコードに置く</h3>
+              <p>ノード構成、クラスタ同期、権限をコードと設定に置き、再現できる状態にします。</p>
+            </article>
+            <article>
+              <h3>リリースを冪等にする</h3>
+              <p>image、chart、tag の状態を見て収束させ、手作業のリリースを減らします。</p>
+            </article>
+            <article>
+              <h3>データを機械可読にする</h3>
+              <p>資産や物品の台帳を MCP 経路付きで作り、人と AI の両方から扱えるようにします。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section links-section" id="links" aria-labelledby="links-title">
+        <div class="section-heading">
+          <p class="meta-line">Contact</p>
+          <h2 id="links-title">連絡とリンク</h2>
+        </div>
+        <div class="link-list">
+          {links.map((link) => (
+            <a class="link-row" href={link.url}>
+              <span>{link.name}</span>
+              <strong>{link.value}</strong>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2023–2026 Soli</span>
+      <a href="#top">ページの先頭へ戻る</a>
+    </footer>
+  </body>
+</html>

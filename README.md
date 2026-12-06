@@ -1,3 +1,25 @@
-This is an example site used for solely for testing purposes. **It is not meant to be used as a template for your site**. 
+# soli-site
 
-To create a new site, please use the starter template: [CaiJimmy/hugo-theme-stack-starter](https://github.com/CaiJimmy/hugo-theme-stack-starter/)
+Soli のポートフォリオサイトです。Astro の静的サイトとして構築し、Cloudflare Pages で公開します。
+
+## 開発
+
+```sh
+npm install
+npm run dev
+```
+
+## 確認
+
+```sh
+npm run check
+npm run build
+```
+
+## Cloudflare Pages
+
+| 項目 | 値 |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js version | `.nvmrc` (`22`) |

@@ -18,11 +18,6 @@ const visualProjects = [
 
 const infraProjects = [
   {
-    name: 'PKE', type: 'Infrastructure', url: 'https://github.com/Soli0222/pke',
-    summary: 'オンプレミスと外部 VPS の K3s クラスタを Ansible・Helmfile・Flux CD で管理する基盤。',
-    details: ['natsume: 外部公開アプリと DB', 'meruto: 監視・通知・認証基盤', 'Flux CD による宣言的なクラスタ同期'],
-  },
-  {
     name: 'shared-workflows', type: 'Release automation', url: 'https://github.com/Soli0222/shared-workflows',
     summary: '9 リポジトリの image build、chart publish、release-please を reusable workflow に集約。',
     details: ['semver タグと revision を検査して冪等に publish', 'linux/amd64 と linux/arm64 の multi-arch image', 'OCI artifact として Helm chart を公開'],

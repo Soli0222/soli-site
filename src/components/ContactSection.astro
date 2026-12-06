@@ -1,0 +1,278 @@
+---
+import { contactLinks } from '../data/portfolio';
+---
+
+<section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="eyebrow">06 // Contact &amp; Links</p>
+        <h2 class="section-title" id="contact-heading">連絡とリンク</h2>
+      </div>
+      <p class="section-lead">
+        技術的な話題、Polestar や制作物に関するご連絡は各プラットフォームまたはメールよりお気軽にどうぞ。
+      </p>
+    </div>
+
+    <div class="contact-deck glass-card" data-reveal style="--reveal-delay: 80ms;">
+      {contactLinks.map((item) => (
+        <div class="contact-row">
+          <a
+            class="contact-main-link"
+            href={item.url}
+            target={item.url.startsWith('http') ? '_blank' : undefined}
+            rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            <span class="contact-platform">{item.name}</span>
+            <span class="contact-handle-group">
+              <strong class="contact-handle">{item.handle}</strong>
+              <span class="contact-note">{item.note}</span>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+
+          {item.copyValue && (
+            <button
+              type="button"
+              class="copy-email-btn"
+              data-copy-text={item.copyValue}
+              aria-label="メールアドレスをクリップボードにコピー"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span data-copy-label>Copy</span>
+            </button>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#07131f" stroke="rgba(105,214,255,0.28)" stroke-width="2" />
+        <path d="m15 45 10-26h5.5L20.5 45H15Zm12.5 0 10-26H43L33 45h-5.5ZM40 45l10-26h5.5L45.5 45H40Z" fill="#69d6ff" />
+      </svg>
+      <span>© 2023–2026 Soli</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Polestar Observatory</span>
+    </div>
+
+    <a class="back-to-top" href="#top">
+      <span>Back to top</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .contact-section {
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .contact-deck {
+    padding: 8px;
+  }
+
+  .contact-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-md);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-row + .contact-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+
+  .contact-row:hover {
+    background: rgba(105, 214, 255, 0.06);
+  }
+
+  .contact-main-link {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 76px;
+    padding: 16px 20px;
+  }
+
+  .contact-platform {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .contact-handle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .contact-handle {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    word-break: break-all;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-row:hover .contact-handle {
+    color: var(--polar-bright);
+  }
+
+  .contact-note {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .contact-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-row:hover .contact-arrow {
+    border-color: rgba(105, 214, 255, 0.42);
+    background: rgba(105, 214, 255, 0.12);
+    color: var(--polar-bright);
+    transform: translate(2px, -2px);
+  }
+
+  .copy-email-btn {
+    margin-right: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-medium);
+    background: rgba(11, 18, 30, 0.85);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .copy-email-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--polar-bright);
+    background: rgba(105, 214, 255, 0.14);
+  }
+
+  .copy-email-btn.is-copied {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 28px 36px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-sep {
+    opacity: 0.45;
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: rgba(12, 19, 32, 0.65);
+    color: var(--ink-soft);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .back-to-top:hover {
+    border-color: var(--border-strong);
+    color: var(--polar-bright);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 720px) {
+    .contact-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .contact-main-link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 14px;
+      padding: 16px;
+    }
+
+    .contact-platform {
+      grid-column: 1 / -1;
+    }
+
+    .copy-email-btn {
+      margin: 0 16px 16px;
+      justify-content: center;
+    }
+  }
+</style>

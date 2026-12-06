@@ -1,0 +1,317 @@
+---
+const navItems = [
+  { href: '#infrastructure', label: 'Infrastructure', id: 'infrastructure' },
+  { href: '#products', label: 'Products', id: 'products' },
+  { href: '#archive', label: 'Archive', id: 'archive' },
+  { href: '#profile', label: 'Profile', id: 'profile' },
+  { href: '#contact', label: 'Contact', id: 'contact' },
+];
+---
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Soli — ページ上部へ">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#07131f" stroke="rgba(105,214,255,0.3)" stroke-width="2" />
+        <path d="m15 45 10-26h5.5L20.5 45H15Zm12.5 0 10-26H43L33 45h-5.5ZM40 45l10-26h5.5L45.5 45H40Z" fill="#69d6ff" />
+      </svg>
+      <span class="brand-name">Soli</span>
+      <span class="brand-tag">POLESTAR</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主要セクション">
+      {navItems.map((item) => (
+        <a class="nav-link" href={item.href} data-nav-section={item.id}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="github-pill"
+        href="https://github.com/Soli0222"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub プロフィールを新しいタブで開く"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+      {navItems.map((item) => (
+        <a class="mobile-nav-link" href={item.href}>
+          <span>{item.label}</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      ))}
+      <a
+        class="mobile-nav-link mobile-nav-external"
+        href="https://github.com/Soli0222"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub (@Soli0222)</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    pointer-events: auto;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    height: 60px;
+    padding: 0 12px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 13, 22, 0.72);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: var(--shadow-float);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+
+  .site-header.is-scrolled .header-inner {
+    background: rgba(7, 11, 19, 0.88);
+    border-color: var(--border-medium);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding-right: 8px;
+  }
+
+  .brand-mark {
+    border-radius: 7px;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .brand:hover .brand-mark {
+    transform: scale(1.06);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--polar);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--polar-soft);
+    border: 1px solid rgba(105, 214, 255, 0.24);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-link.is-active {
+    color: var(--polar);
+    background: rgba(105, 214, 255, 0.12);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .github-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-medium);
+    background: rgba(18, 28, 44, 0.78);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .github-pill:hover {
+    border-color: var(--border-strong);
+    background: rgba(105, 214, 255, 0.14);
+    color: var(--polar-bright);
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background: rgba(16, 24, 38, 0.75);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--border-strong);
+  }
+
+  .menu-line {
+    width: 18px;
+    height: 1.75px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-line:first-child {
+    transform: translateY(3.4px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-line:last-child {
+    transform: translateY(-3.4px) rotate(-45deg);
+  }
+
+  .mobile-drawer {
+    pointer-events: auto;
+    max-width: var(--container-max);
+    margin: 10px auto 0;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background: rgba(8, 13, 22, 0.94);
+    border: 1px solid var(--border-medium);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .mobile-nav-link:hover {
+    background: rgba(105, 214, 255, 0.1);
+    color: var(--ink);
+  }
+
+  .mobile-nav-external {
+    margin-top: 6px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+    color: var(--polar);
+  }
+
+  @media (max-width: 880px) {
+    .desktop-nav,
+    .github-pill {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand-tag {
+      display: none;
+    }
+  }
+</style>

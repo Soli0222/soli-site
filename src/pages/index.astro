@@ -12,11 +12,6 @@ const visualProjects = [
     summary: '物品の取得価格、見込み売却額、処分記録を管理し、棚卸しまで行える資産台帳。',
     details: ['保有コスト・回収率・眠り資産を計算値として表示', 'MCP からも扱える API 設計', '外部 IdP 認証と監査ログを前提にした構成'],
   },
-  {
-    name: 'mf-dashboard', type: 'Finance automation', url: 'https://github.com/Soli0222/mf-dashboard', image: '/images/mf-dashboard.webp',
-    summary: 'MoneyForward Me の金融機関更新と資産可視化を自動化するダッシュボード。',
-    details: ['Kubernetes CronJob で金融機関の一括更新を実行', 'PostgreSQL + on-demand ISR 構成へ移行', 'Slack へ前日差分を投稿'],
-  },
 ];
 
 const infraProjects = [
@@ -37,6 +32,13 @@ const otherProjects = [
   ['spotify-reblend', '複数人のトップ曲をブレンドした共有プレイリストを作る Web アプリ。', 'React / Express / Spotify API'],
   ['navidrome-curator', '音楽アーカイブから選んだアルバムだけを音楽サーバーのライブラリへコピーする Web アプリ。', 'Go / SQLite / filesystem'],
   ['emoji-renderer', 'Misskey カスタム絵文字向けに静止画 WebP とアニメーション APNG を生成するサービス。', 'Python / FastAPI / Pillow'],
+  ['emoji-bot-gateway', 'カスタム絵文字関連の Bot 要求を外部サービスへ仲介するゲートウェイ。', 'TypeScript'],
+  ['pgroonga-cnpg', 'CloudNativePG 上で PGroonga を使うための PostgreSQL 拡張イメージ。', 'Python / Docker'],
+  ['rss-fetcher', 'RSS を定期取得して通知基盤へ渡す小さなワーカー。', 'Go'],
+  ['note-tweet-connector', 'Misskey の投稿を X へ連携する connector。', 'Go'],
+  ['mf-account-reloader', 'MoneyForward Me の口座更新を自動実行するワーカー。', 'Go'],
+  ['spotify-playlist-cli', 'Spotify playlist へ曲を追加する薄い CLI。', 'Go / Spotify API'],
+  ['summaly', 'Web ページのサマリーを取得する TypeScript ライブラリ。', 'TypeScript'],
 ];
 
 const links = [
@@ -78,7 +80,7 @@ const links = [
     <main id="main">
       <section class="hero" id="top">
         <div class="hero-copy">
-          <p class="eyebrow">Portfolio / Infrastructure / Applications</p>
+          <p class="eyebrow">Portfolio / Renovate-managed repositories</p>
           <h1>Soli</h1>
           <p class="lede">Misskey サーバー Polestar を運用しながら、Kubernetes 基盤、個人向け Web アプリ、リリース自動化を設計・実装・運用しています。</p>
           <div class="hero-actions"><a class="button" href="#work">制作物を見る</a><a class="button secondary" href="mailto:contact@soli0222.com">メールを送る</a></div>
@@ -98,7 +100,7 @@ const links = [
         <div class="section-heading">
           <p class="eyebrow">Selected work</p>
           <h2>制作物</h2>
-          <p>実際に運用・保守している基盤とアプリケーション。</p>
+          <p>Renovate を導入し、継続的に保守している公開リポジトリ。</p>
         </div>
         <div class="visual-grid">
           {visualProjects.map((p) => (

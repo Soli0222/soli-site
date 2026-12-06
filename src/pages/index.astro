@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import PkeArchitecture from '../components/PkeArchitecture.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import ReleaseAutomation from '../components/ReleaseAutomation.astro';
+import ProjectArchive from '../components/ProjectArchive.astro';
+import ProfileSection from '../components/ProfileSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Soli のポートフォリオ。Misskey サーバー Polestar、ハイブリッド K3s 基盤 PKE、個人向け資産・台帳アプリ sui / hokan、リリース自動化基盤の設計と運用。"
+    />
+    <meta property="og:title" content="Soli — Infrastructure, Personal Systems, & Polestar" />
+    <meta
+      property="og:description"
+      content="ハイブリッド Kubernetes 基盤 PKE、個人向け Web アプリ sui / hokan、リリース自動化の制作物と運用環境。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://soli0222.com" />
+    <meta name="theme-color" content="#06090f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Soli — Infrastructure, Personal Systems, &amp; Polestar</title>
+  </head>
+  <body>
+    <div class="atmosphere-layer" aria-hidden="true"></div>
+    <div class="atmosphere-grid" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main">本文へ移動</a>
+
+    <Navbar />
+
+    <main id="main">
+      <Hero />
+      <PkeArchitecture />
+      <ProductShowcase />
+      <ReleaseAutomation />
+      <ProjectArchive />
+      <ProfileSection />
+      <ContactSection />
+    </main>
+
+    <script src="../scripts/interactions.ts"></script>
+  </body>
+</html>

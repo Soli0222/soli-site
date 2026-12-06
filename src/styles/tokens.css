@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+
+  /* Nocturnal Observatory Palette */
+  --bg: #06090f;
+  --bg-elevated: #0b111b;
+  --bg-subtle: #0e1624;
+
+  /* Atmospheric Glass Surfaces */
+  --surface-glass: rgba(13, 20, 32, 0.72);
+  --surface-card: rgba(14, 21, 34, 0.82);
+  --surface-card-hover: rgba(20, 30, 48, 0.92);
+  --surface-code: #080d16;
+
+  /* Borders & Specular Highlights */
+  --border-subtle: rgba(148, 184, 224, 0.17);
+  --border-medium: rgba(148, 184, 224, 0.28);
+  --border-strong: rgba(105, 214, 255, 0.48);
+  --specular-top: rgba(255, 255, 255, 0.11);
+
+  /* Ink Hierarchy (WCAG AA+ Verified) */
+  --ink: #f1f6fc;
+  --ink-soft: #b2c2d8;
+  --ink-muted: #8499b5;
+
+  /* Semantic Accents */
+  --polar: #69d6ff;
+  --polar-bright: #9be5ff;
+  --polar-soft: rgba(105, 214, 255, 0.13);
+  --polar-glow: rgba(105, 214, 255, 0.24);
+
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.14);
+
+  --amber: #f6bd60;
+  --amber-soft: rgba(246, 189, 96, 0.14);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "IBM Plex Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "IBM Plex Sans JP", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans JP", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-py: clamp(72px, 9vw, 128px);
+  --header-height: 76px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-reveal: 720ms;
+
+  /* Elevation */
+  --shadow-glass:
+    0 24px 64px -24px rgba(0, 0, 0, 0.78),
+    0 4px 16px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 var(--specular-top);
+  --shadow-float:
+    0 20px 50px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}

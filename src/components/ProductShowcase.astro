@@ -1,0 +1,446 @@
+---
+import { visualProjects } from '../data/portfolio';
+---
+
+<section class="section" id="products" aria-labelledby="products-heading">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="eyebrow">02 // Personal Systems</p>
+        <h2 class="section-title" id="products-heading">個人向け Web アプリ</h2>
+      </div>
+      <p class="section-lead">
+        日々の資産予測や物品管理を、自分で長く使い続けられる静かなインターフェースとして設計。人間が視覚的に判断する画面と、AI が安全に扱える MCP API を両立させています。
+      </p>
+    </div>
+
+    <div class="products-stack">
+      {visualProjects.map((project, idx) => (
+        <article
+          class:list={[
+            'product-card',
+            'glass-card',
+            'spotlight-card',
+            `product-card--${project.accent}`,
+            { 'is-reversed': idx % 2 === 1 },
+          ]}
+          data-reveal
+          style={`--reveal-delay: ${idx * 100}ms;`}
+        >
+          <div class="product-media">
+            <button
+              type="button"
+              class="device-frame"
+              data-lightbox-open
+              data-lightbox-src={project.image}
+              data-lightbox-alt={project.imageAlt}
+              data-lightbox-title={project.name}
+              data-lightbox-tagline={project.tagline}
+              data-lightbox-url={project.url}
+              aria-label={`${project.name} のスクリーンショットを拡大表示`}
+            >
+              <span class="device-chrome" aria-hidden="true">
+                <span class="chrome-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+                <span class="chrome-bar">{project.name}.internal / dashboard</span>
+                <span class="chrome-expand">拡大 ⤢</span>
+              </span>
+              <span class="device-viewport">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="eager"
+                />
+              </span>
+            </button>
+          </div>
+
+          <div class="product-body">
+            <div class="product-kicker-row">
+              <span class="product-type">{project.type}</span>
+              <span class="product-repo">{project.repoLabel}</span>
+            </div>
+
+            <h3 class="product-name">{project.name}</h3>
+            <p class="product-tagline">{project.tagline}</p>
+            <p class="product-summary">{project.summary}</p>
+
+            <ul class="product-details">
+              {project.details.map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+
+            <div class="chip-list product-stack-chips">
+              {project.stack.map((tech) => (
+                <span class="chip">{tech}</span>
+              ))}
+            </div>
+
+            <div class="product-actions">
+              <a
+                class="inline-link"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub で見る</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Accessible Native Lightbox Dialog -->
+  <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-frame">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-tagline" class="lightbox-tagline"></p>
+        </div>
+        <div class="lightbox-controls">
+          <a
+            id="lightbox-repo"
+            class="inline-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub ↗</span>
+          </a>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="閉じる">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .products-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3.5vw, 36px);
+  }
+
+  .product-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.88fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(22px, 3vw, 36px);
+    align-items: center;
+  }
+
+  .product-card.is-reversed {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.2fr);
+  }
+
+  .product-card.is-reversed .product-media {
+    order: 2;
+  }
+
+  .product-card--polar {
+    background:
+      radial-gradient(ellipse 60% 70% at 20% 25%, rgba(105, 214, 255, 0.08), transparent 65%),
+      linear-gradient(180deg, rgba(18, 27, 43, 0.78), rgba(10, 16, 27, 0.88));
+  }
+
+  .product-card--emerald {
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 25%, rgba(52, 211, 153, 0.075), transparent 65%),
+      linear-gradient(180deg, rgba(18, 27, 43, 0.78), rgba(10, 16, 27, 0.88));
+  }
+
+  .product-card:hover {
+    border-color: var(--border-medium);
+  }
+
+  .product-media,
+  .product-body {
+    min-width: 0;
+  }
+
+  .device-frame {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 179, 214, 0.22);
+    background: #080c13;
+    overflow: hidden;
+    box-shadow:
+      0 26px 56px -22px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .device-frame:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow:
+      0 32px 70px -22px rgba(0, 0, 0, 0.92),
+      0 0 40px -16px rgba(105, 214, 255, 0.28);
+  }
+
+  .device-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(16, 23, 36, 0.94);
+    border-bottom: 1px solid rgba(148, 179, 214, 0.14);
+  }
+
+  .chrome-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .chrome-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(148, 179, 214, 0.25);
+  }
+
+  .chrome-bar {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chrome-expand {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--polar);
+    opacity: 0.75;
+    transition: opacity var(--dur-fast) var(--ease-out);
+    white-space: nowrap;
+  }
+
+  .device-frame:hover .chrome-expand {
+    opacity: 1;
+  }
+
+  .device-viewport {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 152 / 100;
+    background: #0b0e14;
+  }
+
+  .device-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 520ms var(--ease-out);
+  }
+
+  .device-frame:hover .device-viewport img {
+    transform: scale(1.028);
+  }
+
+  .product-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .product-type {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--polar);
+  }
+
+  .product-card--emerald .product-type {
+    color: var(--emerald);
+  }
+
+  .product-repo {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .product-name {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+
+  .product-tagline {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+
+  .product-summary {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .product-details {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .product-details li {
+    position: relative;
+    padding: 10px 0 10px 18px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .product-details li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.18em;
+    width: 7px;
+    height: 1.5px;
+    background: var(--polar);
+  }
+
+  .product-card--emerald .product-details li::before {
+    background: var(--emerald);
+  }
+
+  .product-stack-chips {
+    margin-bottom: 18px;
+  }
+
+  /* Lightbox Dialog */
+  .lightbox-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(1180px, 94vw);
+    max-height: 92vh;
+    width: 100%;
+    color: var(--ink);
+    overflow: visible;
+  }
+
+  .lightbox-dialog::backdrop {
+    background: rgba(3, 6, 11, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .lightbox-frame {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-medium);
+    background: #0a101b;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+  }
+
+  .lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(14, 21, 34, 0.92);
+  }
+
+  .lightbox-title {
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+  }
+
+  .lightbox-tagline {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+  }
+
+  .lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .lightbox-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.04);
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .lightbox-close:hover {
+    border-color: var(--border-strong);
+    background: rgba(105, 214, 255, 0.14);
+  }
+
+  .lightbox-body {
+    padding: 16px;
+    background: #070b12;
+    max-height: calc(92vh - 96px);
+    overflow: auto;
+  }
+
+  .lightbox-body img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 980px) {
+    .product-card,
+    .product-card.is-reversed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-card.is-reversed .product-media {
+      order: 0;
+    }
+  }
+</style>

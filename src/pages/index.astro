@@ -15,36 +15,23 @@ import ContactSection from '../components/ContactSection.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Soli のポートフォリオ。Misskey サーバー Polestar、ハイブリッド K3s 基盤 PKE、個人向け資産・台帳アプリ sui / hokan、リリース自動化基盤の設計と運用。"
-    />
-    <meta property="og:title" content="Soli — Infrastructure, Personal Systems, & Polestar" />
-    <meta
-      property="og:description"
-      content="ハイブリッド Kubernetes 基盤 PKE、個人向け Web アプリ sui / hokan、リリース自動化の制作物と運用環境。"
-    />
+    <meta name="description" content="Soli のポートフォリオ。Misskey サーバー Polestar、ハイブリッド K3s 基盤 PKE、個人向け資産・台帳アプリ sui / hokan、リリース自動化基盤の設計と運用。" />
+    <meta property="og:title" content="Soli | 制作物と運用" />
+    <meta property="og:description" content="ハイブリッド Kubernetes 基盤 PKE、個人向け Web アプリ sui / hokan、リリース自動化の制作物と運用環境。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://soli0222.com" />
-    <meta name="theme-color" content="#06090f" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Soli — Infrastructure, Personal Systems, &amp; Polestar</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Inter:wght@400..750&display=swap" rel="stylesheet" />
+    <title>Soli | 制作物と運用</title>
   </head>
   <body>
-    <div class="atmosphere-layer" aria-hidden="true"></div>
-    <div class="atmosphere-grid" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"></div>
-
     <a class="skip-link" href="#main">本文へ移動</a>
-
     <Navbar />
-
     <main id="main">
       <Hero />
       <PkeArchitecture />
@@ -55,6 +42,21 @@ import ContactSection from '../components/ContactSection.astro';
       <ContactSection />
     </main>
 
+    <footer class="site-footer">
+      <div class="container">
+        <span>© 2023–2026 Soli</span>
+        <a href="#top">ページ上部へ ↑</a>
+      </div>
+    </footer>
+    <p class="copy-status" id="copy-status" role="status"></p>
     <script src="../scripts/interactions.ts"></script>
   </body>
 </html>
+
+<style>
+  .site-footer { border-top: 1px solid var(--stroke); background: var(--surface); }
+  .site-footer .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 59px; color: var(--secondary); font-size: 12px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .copy-status { position: fixed; z-index: 8; bottom: 15px; right: var(--gutter); max-width: calc(100% - var(--gutter) * 2); color: var(--ink); background: var(--raised); border-radius: var(--radius-button); box-shadow: var(--push-shadow); font-size: 13px; }
+  .copy-status:not(:empty) { padding: 10px 13px; }
+</style>

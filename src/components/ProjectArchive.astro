@@ -1,238 +1,66 @@
 ---
 import { archiveCategories, otherProjects } from '../data/portfolio';
-
-const counts: Record<string, number> = {
-  all: otherProjects.length,
-  music: otherProjects.filter((p) => p.category === 'music').length,
-  fediverse: otherProjects.filter((p) => p.category === 'fediverse').length,
-  automation: otherProjects.filter((p) => p.category === 'automation').length,
-};
+import Icon from './Icon.astro';
 ---
 
 <section class="section" id="archive" aria-labelledby="archive-heading">
   <div class="container">
-    <div class="section-header" data-reveal>
-      <div>
-        <p class="eyebrow">04 // Engineering Archive</p>
-        <h2 class="section-title" id="archive-heading">その他の公開リポジトリ</h2>
-      </div>
-      <p class="section-lead">
-        音楽体験を広げる Spotify・Navidrome ツール、Misskey 向け絵文字・連携サービス、そして基盤を支える小さな Go / Python ワーカー群。
-      </p>
-    </div>
+    <header class="section-header">
+      <h2 class="section-title" id="archive-heading">公開リポジトリのアーカイブ</h2>
+      <p class="section-lead">Spotify・Navidrome の音楽ツール、Misskey 向けサービス、基盤を支えるワーカー。</p>
+    </header>
 
-    <div class="archive-controls" data-reveal style="--reveal-delay: 60ms;">
-      <div class="filter-bar" role="group" aria-label="リポジトリカテゴリ絞り込み">
-        {archiveCategories.map((cat) => (
-          <button
-            type="button"
-            class:list={['filter-pill', { 'is-active': cat.id === 'all' }]}
-            data-archive-filter={cat.id}
-            aria-pressed={cat.id === 'all' ? 'true' : 'false'}
-          >
-            <span>{cat.label}</span>
-            <span class="filter-count">{counts[cat.id]}</span>
-          </button>
+    <div class="archive-controls">
+      <div class="segment archive-filter" role="group" aria-label="リポジトリのカテゴリ">
+        {archiveCategories.map((category) => (
+          <button type="button" data-archive-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'} aria-controls="archive-list">{category.label}</button>
         ))}
       </div>
-      <p class="archive-status" aria-live="polite" id="archive-count">
-        Showing {otherProjects.length} repositories
-      </p>
+      <p class="archive-count" role="status" id="archive-count">{otherProjects.length} 件</p>
     </div>
 
-    <div class="archive-grid" id="archive-grid">
-      {otherProjects.map((project, idx) => (
-        <a
-          class="archive-card glass-card spotlight-card"
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-category={project.category}
-          data-reveal
-          style={`--reveal-delay: ${Math.min(idx * 45, 270)}ms;`}
-        >
-          <div class="archive-card-head">
-            <div class="archive-title-wrap">
-              <span class="archive-cat-tag">{project.categoryLabel}</span>
-              <h3 class="archive-name">{project.name}</h3>
-            </div>
-            <span class="archive-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="archive-summary">{project.summary}</p>
-
-          <div class="chip-list archive-chips">
-            {project.stack.map((tech) => (
-              <span class="chip">{tech}</span>
-            ))}
-          </div>
-        </a>
+    <ul class="tile archive-list" id="archive-list">
+      {otherProjects.map((project) => (
+        <li data-category={project.category}>
+          <a href={project.url} target="_blank" rel="noopener noreferrer">
+            <div class="archive-name"><strong>{project.name}</strong><span>{project.categoryLabel}</span></div>
+            <p>{project.summary}</p>
+            <span class="archive-stack">{project.stack.join(' · ')}</span>
+            <Icon name="arrow" />
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
-  .archive-controls {
-    display: flex;
+  .archive-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .archive-count { color: var(--secondary); font-size: 12px; }
+  .archive-list { padding: 0 16px; margin: 0; list-style: none; }
+  .archive-list li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--stroke); }
+  .archive-list a {
+    display: grid;
+    grid-template-columns: minmax(165px, .9fr) minmax(0, 1.9fr) minmax(105px, .85fr) auto;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filter-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
-    background: rgba(12, 19, 32, 0.72);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-soft);
-    transition:
-      border-color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
-  }
-
-  .filter-pill:hover {
-    border-color: var(--border-medium);
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 2px;
     color: var(--ink);
   }
-
-  .filter-pill.is-active {
-    border-color: var(--border-strong);
-    background: rgba(105, 214, 255, 0.15);
-    color: var(--polar-bright);
-  }
-
-  .filter-count {
-    font-size: 0.68rem;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .filter-pill.is-active .filter-count {
-    color: var(--polar);
-  }
-
-  .archive-status {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .archive-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .archive-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 22px 24px;
-    border-radius: var(--radius-md);
-  }
-
-  .archive-card[hidden] {
-    display: none;
-  }
-
-  .archive-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-  }
-
-  .archive-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .archive-title-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .archive-cat-tag {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--polar);
-  }
-
-  .archive-name {
-    font-family: var(--font-mono);
-    font-size: 1.06rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    margin: 0;
-    color: var(--ink);
-    word-break: break-word;
-  }
-
-  .archive-arrow {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--border-subtle);
-    background: rgba(255, 255, 255, 0.03);
-    display: grid;
-    place-items: center;
-    color: var(--ink-soft);
-    flex-shrink: 0;
-    transition:
-      border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out),
-      transform var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out);
-  }
-
-  .archive-card:hover .archive-arrow {
-    border-color: rgba(105, 214, 255, 0.4);
-    background: rgba(105, 214, 255, 0.12);
-    color: var(--polar-bright);
-    transform: translate(2px, -2px);
-  }
-
-  .archive-summary {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    line-height: 1.7;
-  }
-
-  .archive-chips {
-    margin-top: auto;
-    padding-top: 4px;
-  }
-
-  @media (max-width: 780px) {
-    .archive-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .archive-list a:hover { text-decoration: none; color: var(--accent-hover); }
+  .archive-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .archive-name { display: grid; gap: 1px; overflow-wrap: anywhere; line-height: 1.35; }
+  .archive-name strong { font-size: 13px; font-weight: 630; }
+  .archive-name span, .archive-stack { font-size: 11px; color: var(--secondary); }
+  .archive-list p { color: var(--secondary); font-size: 12px; }
+  .archive-list svg { color: var(--accent); }
+  @media (max-width: 700px) {
+    .archive-list { padding: 0 12px; }
+    .archive-list a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding-block: 10px; }
+    .archive-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .archive-list p, .archive-stack { grid-column: 1; }
+    .archive-list svg { grid-area: 1 / 2 / 4 / 3; }
+    .archive-filter button { padding-inline: clamp(6px, 2.1vw, 12px); }
   }
 </style>

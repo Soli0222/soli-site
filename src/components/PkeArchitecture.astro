@@ -1,642 +1,159 @@
 ---
 import { pkeInventorySnippet, pkeNodes } from '../data/portfolio';
+import Icon from './Icon.astro';
 
-const initialNode = pkeNodes[1];
+const [gitops, natsume, meruto, workloads] = pkeNodes;
+const diagram = [
+  [{ node: gitops, title: 'Flux CD', subtitle: 'GitHub から宣言的に同期', icon: 'flux' }],
+  [
+    { node: natsume, title: natsume.label, subtitle: '公開アプリ・データ', icon: 'layers' },
+    { node: meruto, title: meruto.label, subtitle: '監視・認証・通知', icon: 'pulse' },
+  ],
+  [{ node: workloads, title: '本番サービス', subtitle: 'Polestar・個人向けアプリ・ワーカー', icon: 'box' }],
+] as const;
+const repo = 'https://github.com/Soli0222/pke';
 ---
 
-<section class="section" id="infrastructure" aria-labelledby="pke-heading">
+<section class="section infrastructure" id="infrastructure" aria-labelledby="pke-heading">
   <div class="container">
-    <div class="section-header" data-reveal>
+    <header class="section-header split">
       <div>
-        <p class="eyebrow">01 // Flagship Infrastructure</p>
-        <h2 class="section-title" id="pke-heading">PKE — Hybrid K3s Platform</h2>
+        <h2 class="section-title" id="pke-heading">PKE</h2>
+        <p class="pke-fullname">Polestar Kubernetes Engine</p>
+        <p class="section-lead">オンプレミスと外部 VPS にまたがる 2 つの K3s クラスタ。Ansible・Helmfile・Flux CD で宣言的に管理し、公開アプリと監視・認証を分離して運用しています。</p>
       </div>
-      <p class="section-lead">
-        オンプレミスと外部 VPS に跨る 2 つの K3s クラスタを、Ansible・Helmfile・Flux CD で宣言的に管理する運用基盤。役割を分離したクラスタ構成により、外部公開アプリと監視・認証を独立して運用しています。
-      </p>
-    </div>
+      <a class="inline-link repo-link" href={repo} target="_blank" rel="noopener noreferrer" aria-label="PKE の GitHub リポジトリ">GitHub <Icon name="arrow" /></a>
+    </header>
 
-    <div class="pke-shell glass-card spotlight-card" data-reveal style="--reveal-delay: 80ms;">
+    <div class="tile pke-shell">
       <div class="pke-toolbar">
-        <div class="pke-meta">
-          <span class="pke-repo-pill">Soli0222/pke</span>
-          <span class="pke-hint">ノードをクリックして構成を確認</span>
-        </div>
-
-        <div class="pke-tabs" role="tablist" aria-label="PKE 表示モード">
-          <button
-            type="button"
-            class="pke-tab is-active"
-            role="tab"
-            id="tab-topology"
-            aria-selected="true"
-            aria-controls="panel-topology"
-            data-pke-tab="topology"
-          >
-            Topology Map
-          </button>
-          <button
-            type="button"
-            class="pke-tab"
-            role="tab"
-            id="tab-inventory"
-            aria-selected="false"
-            aria-controls="panel-inventory"
-            data-pke-tab="inventory"
-          >
-            hosts.yaml
-          </button>
+        <span>クラスタ構成</span>
+        <div class="segment" role="tablist" aria-label="PKE 表示">
+          <button type="button" role="tab" id="tab-topology" aria-selected="true" aria-controls="panel-topology" data-pke-tab>Topology</button>
+          <button type="button" role="tab" id="tab-inventory" aria-selected="false" aria-controls="panel-inventory" tabindex="-1" data-pke-tab><code>hosts.yaml</code></button>
         </div>
       </div>
 
-      <div class="pke-stage" id="panel-topology" role="tabpanel" aria-labelledby="tab-topology">
-        <div class="diagram-pane">
-          <svg
-            class="topology-svg"
-            viewBox="0 0 760 390"
-            role="img"
-            aria-label="PKE クラスタトポロジー図。GitHub と Flux CD から natsume-03 と meruto-02 の 2 つの K3s クラスタへ宣言的に同期し、Production Workloads を稼働させる構成"
-          >
-            <defs>
-              <linearGradient id="flow-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#69d6ff" stop-opacity="0.2" />
-                <stop offset="50%" stop-color="#69d6ff" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#34d399" stop-opacity="0.25" />
-              </linearGradient>
-              <linearGradient id="flow-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#34d399" stop-opacity="0.2" />
-                <stop offset="50%" stop-color="#34d399" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#69d6ff" stop-opacity="0.25" />
-              </linearGradient>
-              <filter id="node-glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+      <div class="pke-layout" id="panel-topology" role="tabpanel" aria-labelledby="tab-topology">
+        <figure class="diagram">
+          <p class="sr-only">Flux CD が GitHub の構成を natsume と meruto に同期します。両クラスタで本番サービスを運用します。</p>
+          {diagram.map((row, index) => (
+            <>
+              {index > 0 && (
+                <svg class="wires" viewBox="0 0 400 29" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M200 0v5q0 9-9 9h-82q-9 0-9 9v6m100-29v5q0 9 9 9h82q9 0 9 9v6" vector-effect="non-scaling-stroke" />
+                </svg>
+              )}
+              <div class:list={['node-row', { 'node-pair': row.length === 2 }]}>
+                {row.map(({ node, title, subtitle, icon }) => (
+                  <button type="button" class="node" data-pke-select={node.id} aria-pressed={node.id === natsume.id ? 'true' : 'false'} aria-controls="pke-inspector">
+                    <span class="node-icon"><Icon name={icon} /></span>
+                    <span class="node-label">
+                      {node === natsume || node === meruto ? <code>{title}</code> : <strong>{title}</strong>}
+                      <small>{subtitle}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ))}
+          <figcaption>ノードを選ぶと、構成の詳細を表示します。</figcaption>
+        </figure>
 
-            <!-- Subtle Background Guides -->
-            <g stroke="rgba(148,179,214,0.08)" stroke-width="1">
-              <line x1="230" y1="24" x2="230" y2="366" stroke-dasharray="4 6" />
-              <line x1="530" y1="24" x2="530" y2="366" stroke-dasharray="4 6" />
-            </g>
-            <g fill="rgba(124,144,170,0.68)" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.4">
-              <text x="36" y="36">CONTROL PLANE</text>
-              <text x="260" y="36">K3S CLUSTERS</text>
-              <text x="556" y="36">PRODUCTION LAYER</text>
-            </g>
-
-            <!-- Base Connecting Wires -->
-            <g fill="none" stroke="rgba(148,179,214,0.22)" stroke-width="1.6">
-              <path d="M 206 195 C 248 195, 248 124, 286 124" />
-              <path d="M 206 195 C 248 195, 248 274, 286 274" />
-              <path d="M 488 124 C 524 124, 524 176, 558 176" />
-              <path d="M 488 274 C 524 274, 524 214, 558 214" />
-              <path d="M 387 176 L 387 222" stroke-dasharray="3 4" stroke="rgba(246,189,96,0.38)" />
-            </g>
-
-            <!-- Animated Signal Pulses -->
-            <g fill="none" stroke-width="2.2" stroke-linecap="round" class="flow-lines">
-              <path class="flow-pulse" d="M 206 195 C 248 195, 248 124, 286 124" stroke="url(#flow-cyan)" />
-              <path class="flow-pulse flow-pulse--b" d="M 206 195 C 248 195, 248 274, 286 274" stroke="url(#flow-cyan)" />
-              <path class="flow-pulse flow-pulse--c" d="M 488 124 C 524 124, 524 176, 558 176" stroke="url(#flow-emerald)" />
-              <path class="flow-pulse flow-pulse--d" d="M 488 274 C 524 274, 524 214, 558 214" stroke="url(#flow-emerald)" />
-            </g>
-
-            <!-- Inter-cluster telemetry label -->
-            <g>
-              <rect x="334" y="189" width="106" height="20" rx="10" fill="#0b1322" stroke="rgba(246,189,96,0.35)" />
-              <text x="387" y="202" text-anchor="middle" fill="#f6bd60" font-family="IBM Plex Mono, monospace" font-size="9.5">
-                metrics / auth
-              </text>
-            </g>
-
-            <!-- Node 1: GitOps -->
-            <g class="svg-node" data-pke-node="gitops" tabindex="0" role="button" aria-label="Flux CD / GitOps の詳細を表示">
-              <rect class="svg-node-box" x="28" y="143" width="178" height="104" rx="14" />
-              <circle cx="48" cy="166" r="4" fill="#69d6ff" filter="url(#node-glow)" />
-              <text x="60" y="170" fill="#69d6ff" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">GITOPS</text>
-              <text x="44" y="198" fill="#edf3fb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Flux CD</text>
-              <text x="44" y="218" fill="#9fb2ca" font-family="IBM Plex Mono, monospace" font-size="10.5">Ansible · Helmfile</text>
-              <text x="44" y="233" fill="#7c90aa" font-family="IBM Plex Mono, monospace" font-size="9.5">OCI Helm sync</text>
-            </g>
-
-            <!-- Node 2: natsume-03 (Default Active) -->
-            <g class="svg-node is-selected" data-pke-node="natsume" tabindex="0" role="button" aria-label="natsume-03 クラスタの詳細を表示">
-              <rect class="svg-node-box" x="286" y="72" width="202" height="104" rx="14" />
-              <circle cx="306" cy="95" r="4" fill="#34d399" filter="url(#node-glow)" />
-              <text x="318" y="99" fill="#34d399" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">CLUSTER A · PUBLIC</text>
-              <text x="302" y="127" fill="#edf3fb" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">natsume-03</text>
-              <text x="302" y="147" fill="#9fb2ca" font-family="IBM Plex Mono, monospace" font-size="10.5">Apps · Edge · CNPG</text>
-              <text x="302" y="162" fill="#7c90aa" font-family="IBM Plex Mono, monospace" font-size="9.5">natsume_etcd / k3s_server</text>
-            </g>
-
-            <!-- Node 3: meruto-02 -->
-            <g class="svg-node" data-pke-node="meruto" tabindex="0" role="button" aria-label="meruto-02 クラスタの詳細を表示">
-              <rect class="svg-node-box" x="286" y="222" width="202" height="104" rx="14" />
-              <circle cx="306" cy="245" r="4" fill="#f6bd60" filter="url(#node-glow)" />
-              <text x="318" y="249" fill="#f6bd60" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">CLUSTER B · OPS</text>
-              <text x="302" y="277" fill="#edf3fb" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">meruto-02</text>
-              <text x="302" y="297" fill="#9fb2ca" font-family="IBM Plex Mono, monospace" font-size="10.5">Monitoring · Auth · Notify</text>
-              <text x="302" y="312" fill="#7c90aa" font-family="IBM Plex Mono, monospace" font-size="9.5">meruto_etcd / k3s_server</text>
-            </g>
-
-            <!-- Node 4: Workloads -->
-            <g class="svg-node" data-pke-node="workloads" tabindex="0" role="button" aria-label="Production Workloads の詳細を表示">
-              <rect class="svg-node-box" x="558" y="138" width="174" height="114" rx="14" />
-              <circle cx="578" cy="161" r="4" fill="#69d6ff" filter="url(#node-glow)" />
-              <text x="590" y="165" fill="#69d6ff" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">SERVICES</text>
-              <text x="574" y="193" fill="#edf3fb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Workloads</text>
-              <text x="574" y="214" fill="#9fb2ca" font-family="IBM Plex Mono, monospace" font-size="10.5">Polestar · sui · hokan</text>
-              <text x="574" y="230" fill="#7c90aa" font-family="IBM Plex Mono, monospace" font-size="9.5">Emoji · RSS · Go Workers</text>
-            </g>
-          </svg>
-
-          <!-- Accessible Quick-Selector Buttons (Also great on Mobile) -->
-          <div class="node-selector-strip" role="group" aria-label="インスペクター対象ノード選択">
-            {pkeNodes.map((node) => (
-              <button
-                type="button"
-                class:list={['node-pill', { 'is-active': node.id === initialNode.id }]}
-                data-pke-select={node.id}
-                aria-pressed={node.id === initialNode.id ? 'true' : 'false'}
-              >
-                <span class={`node-pill-dot node-pill-dot--${node.cluster}`} aria-hidden="true"></span>
-                <span>{node.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <aside class="inspector-pane" aria-live="polite" id="pke-inspector">
-          <div class="inspector-head">
-            <span class="inspector-kicker" data-inspector-role>{initialNode.role}</span>
-            <h3 class="inspector-title" data-inspector-label>{initialNode.label}</h3>
-            <p class="inspector-host" data-inspector-host>{initialNode.host}</p>
-          </div>
-
-          <p class="inspector-summary" data-inspector-summary>{initialNode.summary}</p>
-
-          <div class="inspector-stack">
-            <span class="inspector-stack-label">COMPONENTS</span>
-            <div class="chip-list" data-inspector-components>
-              {initialNode.components.map((comp) => (
-                <span class="chip">{comp}</span>
-              ))}
+        <aside class="inspector" id="pke-inspector" aria-label="選択したノードの詳細" aria-live="polite" aria-atomic="true">
+          {pkeNodes.map((node) => (
+            <div data-pke-detail={node.id} hidden={node.id !== natsume.id}>
+              <h3>{node === natsume || node === meruto ? <code>{node.label}</code> : node.label}</h3>
+              <p class="node-role">{node.role}</p>
+              <p class="node-host">{node === natsume || node === meruto ? <code>{node.host}</code> : node.host}</p>
+              <p class="node-summary">{node.summary}</p>
+              <dl class="node-components"><dt>構成要素</dt><dd>{node.components.join(' · ')}</dd></dl>
             </div>
-          </div>
-
-          <div class="inspector-footer">
-            <a
-              class="inline-link"
-              href="https://github.com/Soli0222/pke"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>GitHub で PKE を見る</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
+          ))}
         </aside>
       </div>
 
-      <div class="pke-inventory-panel" id="panel-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
-        <div class="code-window">
-          <div class="code-window-bar">
-            <span class="code-filename">ansible/inventories/hosts.yaml</span>
-            <button type="button" class="copy-code-btn" data-copy-text={pkeInventorySnippet}>
-              <span data-copy-label>Copy YAML</span>
-            </button>
+      <div class="pke-layout" id="panel-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+        <div class="code-view">
+          <div class="code-toolbar">
+            <span><code>ansible/inventories/hosts.yaml</code><small>抜粋</small></span>
+            <button class="push" type="button" data-copy-text={pkeInventorySnippet}><Icon name="copy" />YAML をコピー</button>
           </div>
-          <pre class="code-pre"><code>{pkeInventorySnippet}</code></pre>
+          <pre><code>{pkeInventorySnippet}</code></pre>
         </div>
-        <div class="inventory-notes">
-          <h3>宣言的インベントリと 2 クラスタ分離</h3>
-          <p>
-            <code>natsume-03</code> と <code>meruto-02</code> はそれぞれ独立した <code>etcd</code> グループと K3s サーバーロールを持ち、外部公開サービスと監視・認証系を明確に分離しています。
-          </p>
-          <ul class="spec-list">
-            <li>Ansible による OS・K3s ノード構成のコード化</li>
-            <li>Helmfile と Flux CD による環境差分のない継続同期</li>
-            <li>外部公開クラスタ（natsume）と運用クラスタ（meruto）の障害分離</li>
+        <div class="inspector inventory-notes">
+          <h3>2 クラスタのインベントリ</h3>
+          <p class="node-summary"><code>natsume-03</code> と <code>meruto-02</code> はそれぞれ独立した <code>etcd</code> グループと K3s サーバーロールを持ち、外部公開サービスと監視・認証系を分離しています。</p>
+          <ul>
+            <li>Ansible で OS と K3s ノード構成を管理</li>
+            <li>Helmfile と Flux CD で継続同期</li>
+            <li>外部公開と運用のクラスタを障害分離</li>
           </ul>
-          <a
-            class="inline-link"
-            href="https://github.com/Soli0222/pke"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>Soli0222/pke リポジトリを開く</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+          <a class="inline-link" href={repo} target="_blank" rel="noopener noreferrer">Soli0222/pke <Icon name="arrow" /></a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<script id="pke-nodes-data" type="application/json" set:html={JSON.stringify(pkeNodes)}></script>
-
 <style>
-  .pke-shell {
-    padding: 0;
-  }
-
-  .pke-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--border-subtle);
-    background: rgba(8, 13, 23, 0.65);
-  }
-
-  .pke-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .pke-repo-pill {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--polar-bright);
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--polar-soft);
-    border: 1px solid rgba(105, 214, 255, 0.25);
-  }
-
-  .pke-hint {
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-  }
-
-  .pke-tabs {
-    display: inline-flex;
-    padding: 4px;
-    border-radius: var(--radius-pill);
-    background: rgba(7, 11, 19, 0.85);
-    border: 1px solid var(--border-subtle);
-    gap: 4px;
-  }
-
-  .pke-tab {
-    min-height: 36px;
-    padding: 0 14px;
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-soft);
-    transition:
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
-  }
-
-  .pke-tab:hover {
-    color: var(--ink);
-  }
-
-  .pke-tab.is-active {
-    background: rgba(105, 214, 255, 0.16);
-    color: var(--polar-bright);
-    box-shadow: inset 0 0 0 1px rgba(105, 214, 255, 0.3);
-  }
-
-  .pke-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.78fr);
-  }
-
-  .diagram-pane {
-    min-width: 0;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-    background:
-      radial-gradient(ellipse 68% 68% at 50% 45%, rgba(105, 214, 255, 0.1), transparent 70%),
-      rgba(6, 10, 18, 0.58);
-  }
-
-  .topology-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    overflow: visible;
-  }
-
-  .svg-node {
-    cursor: pointer;
-    outline: none;
-  }
-
-  .svg-node-box {
-    fill: rgba(15, 24, 40, 0.94);
-    stroke: rgba(148, 184, 224, 0.3);
-    stroke-width: 1.5;
-    transition:
-      fill var(--dur-fast) var(--ease-out),
-      stroke var(--dur-fast) var(--ease-out);
-  }
-
-  .svg-node:hover .svg-node-box,
-  .svg-node:focus-visible .svg-node-box {
-    fill: rgba(21, 35, 58, 0.98);
-    stroke: rgba(105, 214, 255, 0.72);
-  }
-
-  .svg-node.is-selected .svg-node-box {
-    fill: rgba(20, 38, 64, 0.98);
-    stroke: #69d6ff;
-    stroke-width: 2.2;
-    filter: drop-shadow(0 0 18px rgba(105, 214, 255, 0.28));
-  }
-
-  .flow-pulse {
-    stroke-dasharray: 28 190;
-    stroke-dashoffset: 218;
-    animation: svg-dash 3.2s linear infinite;
-  }
-
-  .flow-pulse--b {
-    animation-delay: 0.7s;
-  }
-
-  .flow-pulse--c {
-    animation-delay: 1.2s;
-  }
-
-  .flow-pulse--d {
-    animation-delay: 1.9s;
-  }
-
-  @keyframes svg-dash {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  .node-selector-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .node-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
-    background: rgba(12, 19, 32, 0.8);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-soft);
-    transition:
-      border-color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
-  }
-
-  .node-pill:hover {
-    border-color: var(--border-medium);
-    color: var(--ink);
-  }
-
-  .node-pill.is-active {
-    border-color: var(--border-strong);
-    background: rgba(105, 214, 255, 0.14);
-    color: var(--polar-bright);
-  }
-
-  .node-pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-  }
-
-  .node-pill-dot--control,
-  .node-pill-dot--apps {
-    background: var(--polar);
-  }
-
-  .node-pill-dot--natsume {
-    background: var(--emerald);
-  }
-
-  .node-pill-dot--meruto {
-    background: var(--amber);
-  }
-
-  .inspector-pane {
-    min-width: 0;
-    padding: 28px 26px;
-    border-left: 1px solid var(--border-subtle);
-    background: rgba(11, 17, 29, 0.72);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .inspector-kicker {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--polar);
-    margin-bottom: 6px;
-  }
-
-  .inspector-title {
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 6px;
-  }
-
-  .inspector-host {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-muted);
-  }
-
-  .inspector-summary {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.93rem;
-    line-height: 1.8;
-  }
-
-  .inspector-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .inspector-stack-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    color: var(--ink-muted);
-  }
-
-  .inspector-footer {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  /* Inventory Tab */
-  .pke-inventory-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 28px;
-    padding: 28px;
-    align-items: start;
-  }
-
-  .pke-inventory-panel[hidden],
-  .pke-stage[hidden] {
-    display: none;
-  }
-
-  .code-window {
-    min-width: 0;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-code);
-    overflow: hidden;
-  }
-
-  .code-window-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--border-subtle);
-    background: rgba(15, 23, 38, 0.8);
-  }
-
-  .code-filename {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--polar);
-  }
-
-  .copy-code-btn {
-    min-height: 32px;
-    padding: 0 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
-    background: rgba(255, 255, 255, 0.04);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-soft);
-    transition:
-      border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
-  }
-
-  .copy-code-btn:hover {
-    border-color: var(--border-strong);
-    color: var(--polar-bright);
-  }
-
-  .code-pre {
-    margin: 0;
-    padding: 20px;
-    overflow-x: auto;
-    font-family: var(--font-mono);
-    font-size: 0.86rem;
-    line-height: 1.75;
-    color: #cde3fb;
-  }
-
-  .inventory-notes h3 {
-    font-size: 1.3rem;
-    margin-bottom: 12px;
-  }
-
-  .inventory-notes p {
-    color: var(--ink-soft);
-    font-size: 0.94rem;
-    margin-bottom: 18px;
-  }
-
-  .inventory-notes code {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    color: var(--polar-bright);
-    background: rgba(105, 214, 255, 0.1);
-    padding: 2px 6px;
-    border-radius: 5px;
-  }
-
-  .spec-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .spec-list li {
+  .infrastructure { padding-top: 0; }
+  .pke-fullname { margin-top: 4px; font-size: 13px; font-weight: 620; color: var(--secondary); }
+  .repo-link { white-space: nowrap; flex: none; }
+  .pke-shell { padding: 15px; }
+  .pke-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 3px 13px; }
+  .pke-toolbar > span { color: var(--secondary); font-size: 13px; font-weight: 620; }
+  .pke-layout { display: grid; grid-template-columns: minmax(0, 1.79fr) minmax(0, 1fr); gap: 12px; }
+  .diagram, .inspector, .code-view { margin: 0; min-width: 0; border-radius: var(--radius-media); background: var(--raised); box-shadow: var(--rim); }
+  .diagram { display: flex; flex-direction: column; align-items: center; padding: 17px 16px 12px; }
+  .node-row, .wires { width: min(410px, 100%); }
+  .node-row { display: flex; justify-content: center; }
+  .node-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .wires { height: 25px; stroke: var(--wire); stroke-width: 1.2; fill: none; flex: none; }
+  .wires:nth-of-type(2) { transform: scaleY(-1); }
+  .node {
     position: relative;
-    padding-left: 18px;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: var(--rim);
+    text-align: left;
   }
-
-  .spec-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.7em;
-    width: 7px;
-    height: 1.5px;
-    background: var(--polar);
+  .node:hover, .node[aria-pressed="true"] { background: var(--selection); }
+  .node[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+  .node-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: none; background: var(--raised); color: var(--accent); border-radius: 6px; box-shadow: var(--rim); }
+  .node-label { min-width: 0; }
+  .node-label strong, .node-label code { display: block; font-size: 13px; font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
+  .node-label small { display: block; margin-top: 3px; font-size: 11px; color: var(--secondary); line-height: 1.3; }
+  figcaption { margin-top: 10px; font-size: 11px; color: var(--secondary); text-align: center; }
+  .inspector { padding: 18px; }
+  .inspector h3 { font-size: 19px; font-weight: 670; overflow-wrap: anywhere; }
+  .node-role { margin-top: 3px; color: var(--secondary); font-size: 12px; }
+  .node-host { margin-top: 9px; color: var(--accent); font-size: 12px; overflow-wrap: anywhere; }
+  .node-summary { margin-top: 12px; color: var(--secondary); font-size: 13px; line-height: 1.65; }
+  .node-components { display: grid; gap: 3px; margin: 13px 0 0; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 12px; line-height: 1.5; }
+  .node-components dt { font-weight: 630; }
+  .node-components dd { margin: 0; color: var(--secondary); }
+  .code-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--stroke); }
+  .code-toolbar span { min-width: 0; overflow-wrap: anywhere; color: var(--secondary); font-size: 12px; }
+  .code-toolbar small { margin-inline-start: 8px; font: inherit; }
+  pre { margin: 0; padding: 12px 15px; overflow-x: auto; font-size: 12px; line-height: 1.55; }
+  .inventory-notes ul { padding-left: 1.3em; margin: 10px 0 0; font-size: 13px; color: var(--secondary); }
+  @media (max-width: 730px) {
+    .pke-layout { grid-template-columns: 1fr; }
+    .pke-shell { padding: 10px; }
+    .pke-toolbar { padding: 0 1px 8px; }
+    .pke-toolbar > span { font-size: 12px; }
+    .node-pair { gap: 8px; }
+    .node { padding-inline: 7px; }
+    .node-icon { width: 22px; height: 22px; }
+    .node-label strong, .node-label code { font-size: 12px; }
+    .node-label small { font-size: 10px; }
   }
-
-  @media (max-width: 980px) {
-    .pke-stage,
-    .pke-inventory-panel {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .inspector-pane {
-      border-left: none;
-      border-top: 1px solid var(--border-subtle);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .pke-toolbar {
-      padding: 16px;
-    }
-
-    .diagram-pane,
-    .inspector-pane,
-    .pke-inventory-panel {
-      padding: 18px;
-    }
-  }
+  @media (max-width: 355px) { .node-pair .node-icon { display: none; } }
 </style>

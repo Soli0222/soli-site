@@ -1,110 +1,44 @@
----
-name: Soli Portfolio — Polestar Observatory
-version: 1.0.0
-theme: dark
-mood:
-  - nocturnal-precision
-  - atmospheric-glass
-  - editorial-telemetry
-  - restrained-craft
-colors:
-  bg: "#06090f"
-  bg_elevated: "#0b111b"
-  surface_glass: "rgba(14, 21, 33, 0.68)"
-  surface_card: "rgba(15, 22, 34, 0.82)"
-  surface_hover: "rgba(21, 31, 48, 0.92)"
-  border_subtle: "rgba(148, 179, 214, 0.14)"
-  border_strong: "rgba(148, 179, 214, 0.28)"
-  border_specular: "rgba(255, 255, 255, 0.10)"
-  ink_primary: "#edf3fb"
-  ink_secondary: "#a7b7cc"
-  ink_muted: "#7c8fa8"
-  accent_polar: "#69d6ff"
-  accent_polar_soft: "rgba(105, 214, 255, 0.14)"
-  accent_emerald: "#34d399"
-  accent_emerald_soft: "rgba(52, 211, 153, 0.14)"
-  accent_amber: "#f6bd60"
-  accent_amber_soft: "rgba(246, 189, 96, 0.14)"
-typography:
-  display: '"Space Grotesk", "IBM Plex Sans JP", system-ui, sans-serif'
-  sans: '"IBM Plex Sans JP", "Space Grotesk", system-ui, sans-serif'
-  mono: '"IBM Plex Mono", "IBM Plex Sans JP", ui-monospace, monospace'
-spacing:
-  container_max: "1280px"
-  gutter: "clamp(20px, 4vw, 48px)"
-  section_y: "clamp(72px, 9vw, 132px)"
-radii:
-  sm: "8px"
-  md: "14px"
-  lg: "20px"
-  xl: "26px"
-  pill: "9999px"
-motion:
-  ease_out_expo: "cubic-bezier(0.22, 1, 0.36, 1)"
-  ease_spring: "cubic-bezier(0.16, 1, 0.3, 1)"
-  duration_fast: "180ms"
-  duration_base: "320ms"
-  duration_reveal: "720ms"
----
+# DESIGN.md — Soli の制作物と運用
 
-# DESIGN.md — Soli Portfolio ("Polestar Observatory")
+Soli の活動は、実物で伝える。Misskey サーバー Polestar、K3s 基盤、日常で使うアプリ、リリース自動化を、構成図・実画面・索引で紹介する。macOS の読みやすい面階層や操作部品を参照するが、デスクトップのウィンドウやタイトルバーは模倣しない。
 
-## 1. Visual Direction & Brand Point of View
+## 色と面
 
-Soli のポートフォリオは、汎用的な「ダークモードのエンジニア紹介ページ」ではなく、**北極星（Polestar）の観測計器と現代の宣言的インフラ基盤が交差する、静謐で精密なプロダクト・ショーケース**として設計する。
+ライトを既定とし、`prefers-color-scheme: dark` で OS の設定に追従する。`color-scheme` とブラウザーの `theme-color` も合わせる。ページ内の独自設定や発光は不要。
 
-ビジュアル DNA は Soli 自身が設計・運用している実体から直接導出する:
+| トークン | ライト | ダーク | 用途 |
+| --- | --- | --- | --- |
+| `--canvas` | `#FFFFFF` | `#141517` | ページとナビゲーション |
+| `--surface` | `#F4F5F7` | `#1C1D21` | 大タイルと一覧 |
+| `--raised` | `#FFFFFF` | `#24262B` | 図版、詳細、浮遊面、選択中の操作 |
+| `--stroke` | `rgba(17,24,39,.08)` | `rgba(255,255,255,.08)` | インセットの行区切り |
+| `--ink` | `#18191C` | `#F0F1F4` | 見出し・本文 |
+| `--secondary` | `#555861` | `#A0A4AE` | 説明、ラベル、凡例などの可読テキスト |
+| `--muted` | `#7B7F8A` | `#727782` | 装飾用。必要な情報の文字色には使わない |
+| `--accent` | `#2B5B84` | `#7FAED6` | リンク・フォーカス・選択 |
+| `--accent-hover` | `#1F4769` | `#9AC1E2` | ホバー時のリンク |
+| `--selection` | `rgba(43,91,132,.10)` | `rgba(127,174,214,.14)` | 選択中の淡い面 |
 
-- **Polestar（Misskey サーバー）**: 静かな夜空、極星、天測座標、澄んだ光。
-- **sui / hokan（個人向け資産・台帳アプリ）**: 深いオブシディアン・スレート（`#06090f`〜`#0d1219`）に、鋭利なポーラー・シアン（`#69d6ff`）と状態を示すエメラルド（`#34d399`）を組み合わせた、過剰な装飾のない機能美。
-- **PKE / shared-workflows（K3s・Flux CD・OCI 配布基盤）**: ノード間トポロジー、宣言的同期、再現可能性、透明な状態遷移。
+大タイルは 13px、実画像と図版は 10px、ボタン・セグメントは 6〜8px。面は枠線で箱にせず、わずかな明度差と半ピクセルのリムで分ける。白またはダークの押しボタンは控えめな上端の光と影を使い、選択中のセグメントには独立した面を置く。セクションの区切りは境界が必要な箇所だけ。各画像には既存の色を保ったまま薄いマット台紙を敷き、ライトは `0 8px 24px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.08)`、ダークは `0 12px 28px rgba(0,0,0,.45), 0 0 0 .5px rgba(255,255,255,.09)` で持ち上げる。
 
-## 2. Color System & Atmospheric Depth
+## タイポグラフィと幅
 
-- **Canvas**: 単調な `#000000` は避け、深みのある夜空色 `#06090f` をベースにする。
-- **Atmospheric Light**: ヒーロー上部および主要セクション背面に、ポーラー・シアン（`rgba(105, 214, 255, 0.11)`）とディープ・インディゴ（`rgba(30, 64, 118, 0.16)`）の極薄な放射光を配置し、微細な座標グリッドと粒子ノイズを重ねて奥行きを作る。
-- **Atmospheric Glass**: ナビゲーションバー、テレメトリコンソール、インタラクティブ・カードには `backdrop-filter: blur(18px) saturate(140%)` と上端 `1px` の鏡面ハイライト（`inset 0 1px 0 rgba(255, 255, 255, 0.08)`）を適用する。
-- **Semantic Accents**:
-  - **Polar Cyan (`#69d6ff`)**: 主アクセント、アクティブ状態、データフロー、インタラクティブ要素。
-  - **Signal Emerald (`#34d399`)**: 稼働状態、同期完了、安全なステータス表現。
-  - **Telemetry Amber (`#f6bd60`)**: 補助的な強調・警告・監視レイヤー識別。
-- **Contrast**: 本文は `#edf3fb`（コントラスト比 > 15:1）、補助文は `#a7b7cc`（> 8:1）、ラベル・メタ情報は `#7c8fa8`（> 5:1）を維持し、WCAG AA 以上を保証する。
+欧文・数字は Inter、日本語は IBM Plex Sans JP を優先する。標準のサンセリフにフォールバックする。揃える数字には `tabular-nums` を使い、IBM Plex Mono は `hosts.yaml`・ホスト名・技術コード片に限定する。見出しや装飾ラベルには使わない。ページの共通幅は最大 1120px。モバイルでは余白・列数を変え、ページ全体を横スクロールさせない。
 
-## 3. Typography Discipline
+## 構成
 
-使用するフォントファミリーを 3 種（役割は Display / Body / Mono の 2+1 系統）に厳密に制限する:
+1. **ナビゲーションと導入**：`Soli` と主要セクション。左揃えの実務紹介から GitHub、Polestar、メールのコピーに移れる。
+2. **PKE**：`Topology` と `hosts.yaml` の2表示。Ansible と Helmfile で構成を管理し、Flux CD が GitHub の設定を同期する。`natsume-03` は公開アプリ・データ基盤、`meruto-02` は監視・認証・通知。ノードを選ぶと役割・ホスト・構成要素を表示する。コードビューの `ansible/inventories/hosts.yaml` は公開インベントリから関係するグループ・ホストだけを示す抜粋で、全体や実行可能な構成としては扱わない。図とコードの名前は一致させる。
+3. **個人向け Web アプリ**：既存の `sui` と `hokan` の実画面。各アプリの説明・技術情報に続け、ネイティブのダイアログで画像を拡大できる。偽タイトルバーと信号ドットは置かない。
+4. **リリース自動化・アーカイブ**：`shared-workflows` の 9 リポジトリ、multi-arch、OCI 配布を手順付きで説明する。既存 10 リポジトリの索引は `All / Music / Fediverse / Automation & Infra` の絞り込みと行形式にする。
+5. **プロフィールと連絡先**：Soli の役割、3つの設計原則、技術スタック、既存の連絡先を載せる。メールはコピーと `mailto:` の両方で利用できる。
 
-1. **Display (`Space Grotesk`)**: 大見出し、プロジェクト名、主要数値。字間を詰めた（`-0.03em`〜`-0.05em`）建築的なプロポーション。
-2. **Body (`IBM Plex Sans JP`)**: 日本語リード文・説明文。`Inter` + `Noto Sans JP` の定番組み合わせを避け、端正で可読性の高い日本語技術組版を実現する。
-3. **Mono (`IBM Plex Mono`)**: アイブロウ、ノード名、YAML、技術スタック、タブラー数値（`font-variant-numeric: tabular-nums`）。
+## アクセシビリティ
 
-## 4. Layout & Macrostructure Rhythm
+- 本文・操作ラベルは両テーマで 4.5:1 を目安にし、操作状態は色だけでなく選択面・ARIA 属性でも示す。全操作のフォーカスリングを残し、狭い画面の操作部品は原則 44px の高さを取る。
+- スキップリンク、見出しとランドマーク、製品画像の代替テキストを維持する。タブは矢印・Home・End で切り替え、ノードはネイティブのボタンで選ぶ。ライトボックスは Esc で閉じて起点にフォーカスが戻る。モバイルメニューの開閉状態を通知し、Esc で閉じて起点に戻す。フィルタ件数とコピー結果はライブリージョンで知らせる。
+- コードだけは必要に応じて枠内で横スクロールを許す。スクロール連動や常時アニメーションを使わず、内容を表示するために JavaScript を要求しない。
 
-量産型ポートフォリオの単調な 3 カラム連続パターンを避け、セクションごとに異なる視覚リズムを設計する:
+## 足さないもの
 
-1. **Hero**: 非対称 2 カラム（左: 強いタイポグラフィと簡潔な自己紹介 / 右: ポインター追従の Atmospheric Glass システムコンソール）＋背面の極星座標キャンバス。
-2. **Flagship Infrastructure (PKE)**: インタラクティブ SVG トポロジー図 + モード切替（Topology / GitOps Flow / `hosts.yaml`）＋ノード選択インスペクター。
-3. **Product Craft (`sui` & `hokan`)**: デバイスベゼルに収めた実画面ショーケース。交互の非対称配置＋クリックで拡大表示できるネイティブ `<dialog>` ライトボックス。
-4. **Release Automation (`shared-workflows`)**: 9 リポジトリ向け multi-arch / OCI ビルドパイプラインの視覚化カード。
-5. **Engineering Archive (Other 10 Repos)**: カテゴリフィルタ（All / Music / Fediverse / Automation & Infra）付きのインタラクティブ索引リスト。
-6. **Profile & Principles**: 左に Soli の姿勢と Polestar 運用背景、右に番号付き設計原則（01〜03）＋技術スタックマトリクス。
-7. **Contact Deck**: 大きなタイポグラフィ行とワンクリック・メールコピー機能を備えた終章。
-
-## 5. Motion & Micro-interaction Craft
-
-- **No `transition: all`**: 必ず `transform`, `opacity`, `border-color`, `background-color`, `color` 等の具体プロパティのみ指定する。
-- **Easing**: `cubic-bezier(0.22, 1, 0.36, 1)` を標準とし、初速が速く着地が静かな精密機器的な減衰にする。
-- **Pointer Spotlight**: カード表面および境界線にポインター追従の極薄ラジアル光（`--mx`, `--my`）を与え、ガラスの物理感を演出する。
-- **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` ではキャンバスアニメーション、スクロール連動、トランジション、SVG パルスをすべて無効化し、即時表示を保証する。
-
-## 6. Accessibility Floor
-
-- 全インタラクティブ要素のタップ領域は最小 `44px〜48px` を確保する。
-- `:focus-visible` に明確なポーラー・シアンのフォーカスリングを表示する。
-- スキップリンク、セマンティックランドマーク、タブ・フィルタの `aria-pressed` / `aria-selected`、ライトボックスのキーボード操作（`Esc` 閉じ・フォーカス復帰）を必須とする。
-- モバイル画面でナビゲーションを消さず、アクセス可能なモバイルメニューを提供する。
-
-## 7. Anti-Slop Guardrails
-
-- 紫〜ピンクの汎用 AI グラデーション、意味のない絵文字の羅列、架空の稼働率・架空の統計値の捏造を禁止する。
-- 掲載情報はすべて Soli の実リポジトリおよび実運用構成に基づく事実のみで構成する。
+星図、シアン発光、ぼかしガラス、ポインター追従光、稼働を装ったバッジ、大文字英語のアイブロウ、スクロール誘導、自動再生アニメーションを追加しない。数字・URL・画像・構成は `src/data/portfolio.ts` と実リポジトリの事実を根拠とする。未掲載の画像を根拠に製品を追加しない。

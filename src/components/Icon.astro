@@ -1,0 +1,19 @@
+---
+type Name = 'arrow' | 'chevron' | 'menu' | 'copy' | 'close' | 'expand' | 'flux' | 'layers' | 'pulse' | 'box';
+interface Props { name: Name }
+const { name } = Astro.props;
+const paths: Record<Name, string> = {
+  arrow: 'M6 18 18 6M8 6h10v10',
+  chevron: 'm9 5 7 7-7 7',
+  menu: 'M4 8h16M4 16h16',
+  copy: 'M8 8h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V8Zm8-3V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1',
+  close: 'm6 6 12 12M18 6 6 18',
+  expand: 'M14 5h5v5M19 5l-5 5M10 19H5v-5m0 5 5-5',
+  flux: 'M7.8 5.2 4 9l3.8 3.8M4.5 9H15a4 4 0 0 1 4 4v.3m-2.8 5.5L20 15l-3.8-3.8M19.5 15H9a4 4 0 0 1-4-4v-.3',
+  layers: 'm12 4 8 4.5-8 4.5-8-4.5L12 4Zm-8 8.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5',
+  pulse: 'M3 12h4l2.8-5.8 4 11.3 2.2-5.5h5',
+  box: 'm12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9',
+};
+---
+
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

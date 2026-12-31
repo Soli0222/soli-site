@@ -1,16 +1,7 @@
-export interface TelemetryItem {
-  key: string;
-  metric?: string;
-  value: string;
-  detail: string;
-  status: 'live' | 'sync' | 'info';
-}
-
 export interface PkeNode {
   id: string;
   label: string;
   role: string;
-  cluster: 'control' | 'natsume' | 'meruto' | 'apps';
   host: string;
   summary: string;
   components: string[];
@@ -19,13 +10,12 @@ export interface PkeNode {
 export interface VisualProject {
   id: string;
   name: string;
-  type: string;
   tagline: string;
   url: string;
-  repoLabel: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
-  accent: 'polar' | 'emerald';
   summary: string;
   details: string[];
   stack: string[];
@@ -34,7 +24,6 @@ export interface VisualProject {
 export interface PipelineStage {
   step: string;
   title: string;
-  subtitle: string;
   detail: string;
 }
 
@@ -69,35 +58,6 @@ export interface ContactLink {
   copyValue?: string;
 }
 
-export const heroTelemetry: TelemetryItem[] = [
-  {
-    key: 'K3S TOPOLOGY',
-    metric: '2',
-    value: 'Clusters',
-    detail: 'natsume (edge/apps) · meruto (ops/auth)',
-    status: 'live',
-  },
-  {
-    key: 'RELEASE PIPELINE',
-    metric: '9',
-    value: 'Repositories',
-    detail: 'linux/amd64 + arm64 · OCI Helm charts',
-    status: 'sync',
-  },
-  {
-    key: 'FEDIVERSE INSTANCE',
-    value: 'Polestar',
-    detail: 'Misskey server · mi.soli0222.com',
-    status: 'live',
-  },
-  {
-    key: 'PERSONAL SYSTEMS',
-    value: 'MCP-Ready',
-    detail: 'sui & hokan — human + AI operable APIs',
-    status: 'info',
-  },
-];
-
 export const pkeInventorySnippet = `all:
   children:
     natsume_etcd:
@@ -118,7 +78,6 @@ export const pkeNodes: PkeNode[] = [
     id: 'gitops',
     label: 'Flux CD / GitOps',
     role: 'Declarative Control Plane',
-    cluster: 'control',
     host: 'GitHub → Flux Reconciler',
     summary:
       'Ansible と Helmfile でプロビジョニングした基盤の上で、Flux CD がマニフェストと OCI Helm Chart の差分を継続的に同期します。',
@@ -128,7 +87,6 @@ export const pkeNodes: PkeNode[] = [
     id: 'natsume',
     label: 'natsume-03',
     role: 'Public Apps & Data Cluster',
-    cluster: 'natsume',
     host: 'k3s_server / natsume_etcd',
     summary:
       '外部公開アプリケーションとデータベースを集約する本番クラスタ。Polestar や各種個人アプリ、PostgreSQL 基盤を稼働させています。',
@@ -138,7 +96,6 @@ export const pkeNodes: PkeNode[] = [
     id: 'meruto',
     label: 'meruto-02',
     role: 'Observability, Auth & Notify',
-    cluster: 'meruto',
     host: 'k3s_server / meruto_etcd',
     summary:
       '監視・通知・外部 IdP 認証などの運用基盤を分離配置。アプリ側クラスタから独立して状態を把握できる構成にしています。',
@@ -148,7 +105,6 @@ export const pkeNodes: PkeNode[] = [
     id: 'workloads',
     label: 'Production Workloads',
     role: 'Services & Workers',
-    cluster: 'apps',
     host: 'Public Edge & Internal Workers',
     summary:
       'Misskey サーバー Polestar、資産・台帳アプリ、RSS・口座更新などの軽量ワーカー群を同じ宣言的パイプラインで継続デプロイします。',
@@ -160,13 +116,12 @@ export const visualProjects: VisualProject[] = [
   {
     id: 'sui',
     name: 'sui',
-    type: 'Asset Forecast System',
     tagline: '将来の可処分残高を「水位」として見通す個人資産予測アプリ',
     url: 'https://github.com/Soli0222/sui',
-    repoLabel: 'Soli0222/sui',
     image: '/images/sui-dashboard.webp',
+    imageWidth: 1200,
+    imageHeight: 1039,
     imageAlt: 'sui のダッシュボード画面。残高推移グラフと口座別の水位バーを表示している',
-    accent: 'polar',
     summary:
       '口座残高、固定収支、クレジットカード引き落とし、ローンから数ヶ月先の可処分残高を予測する Web アプリ。',
     details: [
@@ -179,13 +134,12 @@ export const visualProjects: VisualProject[] = [
   {
     id: 'hokan',
     name: 'hokan',
-    type: 'Personal Asset Ledger',
     tagline: '保有コスト・回収率・眠り資産を可視化する物品資産台帳',
     url: 'https://github.com/Soli0222/hokan',
-    repoLabel: 'Soli0222/hokan',
     image: '/images/hokan-dashboard.webp',
+    imageWidth: 1440,
+    imageHeight: 950,
     imageAlt: 'hokan のダッシュボード画面。保有数、取得価格計、実質コスト計、眠り資産、カテゴリ別集計を表示している',
-    accent: 'emerald',
     summary:
       '物品の取得価格、見込み売却額、処分記録を一元管理し、定期的な棚卸しまで完結できる個人向け資産台帳。',
     details: [
@@ -201,34 +155,30 @@ export const releasePipelineStages: PipelineStage[] = [
   {
     step: '01',
     title: 'Release Please',
-    subtitle: 'Automated Versioning',
     detail: 'Conventional Commits からバージョン・CHANGELOG・PR を自動生成',
   },
   {
     step: '02',
     title: 'Idempotency Gate',
-    subtitle: 'Semver & Revision Check',
     detail: 'semver タグと既存 revision を検査し、重複 publish を防ぐ冪等チェック',
   },
   {
     step: '03',
     title: 'Multi-Arch Build',
-    subtitle: 'linux/amd64 · linux/arm64',
     detail: 'オンプレミス・外部 VPS 混在クラスタ向けにマルチアーキテクチャ image を生成',
   },
   {
     step: '04',
     title: 'OCI Publish',
-    subtitle: 'GHCR + Helm Chart',
-    detail: 'コンテナイメージと Helm Chart を OCI artifact として公開し Flux CD へ連携',
+    detail: 'コンテナイメージと Helm Chart を GHCR に OCI として公開し、Flux CD へ連携',
   },
 ];
 
 export const archiveCategories: { id: ArchiveCategory; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'music', label: 'Music / Spotify' },
-  { id: 'fediverse', label: 'Misskey / Fediverse' },
-  { id: 'automation', label: 'Infra & Workers' },
+  { id: 'music', label: 'Music' },
+  { id: 'fediverse', label: 'Fediverse' },
+  { id: 'automation', label: 'Automation & Infra' },
 ];
 
 export const otherProjects: ArchiveProject[] = [
@@ -340,43 +290,43 @@ export const principles: PrincipleItem[] = [
 
 export const stackGroups: StackGroup[] = [
   {
-    label: 'INFRASTRUCTURE & GITOPS',
+    label: 'インフラと GitOps',
     items: ['Kubernetes (K3s)', 'Ansible', 'Helmfile', 'Flux CD', 'CloudNativePG', 'Docker / OCI'],
   },
   {
-    label: 'LANGUAGES & RUNTIME',
+    label: '言語とランタイム',
     items: ['Go', 'TypeScript', 'Python', 'React', 'Hono', 'FastAPI'],
   },
   {
-    label: 'DATA, AUTH & AUTOMATION',
+    label: 'データ・認証・自動化',
     items: ['PostgreSQL / PGroonga', 'Prisma', 'MCP', 'GitHub Actions', 'External IdP', 'Misskey'],
   },
 ];
 
-export const contactLinks: ContactLink[] = [
-  {
+export const contactLinks: Record<'github' | 'misskey' | 'x' | 'email', ContactLink> = {
+  github: {
     name: 'GitHub',
     handle: '@Soli0222',
-    note: 'Repositories, Helm charts & workflows',
+    note: 'リポジトリ・Helm Chart・ワークフロー',
     url: 'https://github.com/Soli0222',
   },
-  {
+  misskey: {
     name: 'Misskey',
     handle: '@Soli_0222',
     note: 'Polestar — mi.soli0222.com',
     url: 'https://mi.soli0222.com/@Soli_0222',
   },
-  {
+  x: {
     name: 'X',
     handle: '@Soli_str08',
-    note: 'Updates & everyday notes',
+    note: '更新情報と日々の記録',
     url: 'https://x.com/Soli_str08',
   },
-  {
+  email: {
     name: 'Email',
     handle: 'contact@soli0222.com',
-    note: 'Direct inquiries',
+    note: '直接のお問い合わせ',
     url: 'mailto:contact@soli0222.com',
     copyValue: 'contact@soli0222.com',
   },
-];
+};
